@@ -1298,12 +1298,14 @@ nav.scrolled {
   width: 80px;
   flex-shrink: 0;
 }
-.contact-val {
+.contact-val, a.contact-val {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 0.95rem;
   color: var(--text-secondary);
+  text-decoration: none;
 }
+a.contact-val:hover { color: var(--orange); }
 
 .contact-form {
   display: flex;
@@ -2196,11 +2198,11 @@ footer {
     <div class="contact-details">
       <div class="contact-line">
         <span class="contact-type">Email</span>
-        <span class="contact-val">hello@iabisolutions.co.uk</span>
+        <a class="contact-val" href="mailto:Azyelier@gmail.com">Azyelier@gmail.com</a>
       </div>
       <div class="contact-line">
         <span class="contact-type">Phone</span>
-        <span class="contact-val">07XXX XXX XXX</span>
+        <a class="contact-val" href="tel:+447447311397">07447 311397</a>
       </div>
       <div class="contact-line">
         <span class="contact-type">Based</span>
@@ -2209,7 +2211,8 @@ footer {
     </div>
   </div>
 
-  <form class="contact-form" id="contactForm" action="#" method="post" novalidate>
+  <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="post" novalidate>
+    <input type="hidden" name="_subject" value="New Enquiry — AE Field Services">
     <div class="form-row">
       <div class="form-group">
         <label for="contactName">Your Name</label>
@@ -2618,11 +2621,11 @@ if (!prefersReducedMotion) {
   });
 }
 
-// Form submit handler
+// Form submit handler — wired to Formspree
 const contactForm = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
 if (contactForm && submitBtn) {
-  contactForm.addEventListener('submit', function(event) {
+  contactForm.addEventListener('submit', async function(event) {
     event.preventDefault();
     if (!contactForm.checkValidity()) {
       contactForm.reportValidity();
@@ -2633,15 +2636,36 @@ if (contactForm && submitBtn) {
     submitBtn.disabled = true;
     submitBtn.style.background = 'rgba(255,255,255,0.08)';
 
-    setTimeout(() => {
-      submitBtn.textContent = 'Brief Sent ✓';
-      submitBtn.style.background = '#22c55e';
-      setTimeout(() => {
-        submitBtn.textContent = 'Get an Honest Answer →';
-        submitBtn.style.background = '';
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        submitBtn.textContent = 'Brief Sent ✓';
+        submitBtn.style.background = '#22c55e';
+        contactForm.reset();
+        setTimeout(() => {
+          submitBtn.textContent = 'Get an Honest Answer →';
+          submitBtn.style.background = '';
+          submitBtn.disabled = false;
+        }, 5000);
+      } else {
+        const data = await response.json();
+        const msg = (data && data.errors) ? data.errors.map(e => e.message).join(', ') : 'Submission failed.';
+        submitBtn.textContent = 'Try Again';
+        submitBtn.style.background = '#ef4444';
         submitBtn.disabled = false;
-      }, 4000);
-    }, 1200);
+        alert('Could not send: ' + msg);
+      }
+    } catch (err) {
+      submitBtn.textContent = 'Try Again';
+      submitBtn.style.background = '#ef4444';
+      submitBtn.disabled = false;
+      alert('Network error — please email Azyelier@gmail.com directly.');
+    }
   });
 }
 
