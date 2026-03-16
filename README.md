@@ -9,12 +9,6 @@ A single-page professional website for **AE Field Services**, a retail installat
 
 ![Desktop Hero](screenshots/desktop-hero.png)
 
-![Desktop Full Page](screenshots/desktop-full.png)
-
-**Mobile**
-
-![Mobile View](screenshots/mobile.png)
-
 ---
 ## Overview
 
