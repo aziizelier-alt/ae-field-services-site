@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IABI Solutions — National Retail Deployment Specialist</title>
+<meta name="description" content="National retail deployment specialist based in Nottingham. 900+ store visits across 16+ national programmes including Allwyn, Boots, Sainsbury's, Asda, B&Q, Carpet Right, Superdrug, and Currys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+  --bg: #080809;
+  --bg-2: #0f1012;
+  --bg-3: #141618;
+  --bg-card: #111315;
+  --surface-1: rgba(255,255,255,0.03);
+  --surface-2: rgba(255,255,255,0.06);
+  --surface-3: rgba(255,255,255,0.09);
+  --border: rgba(255,255,255,0.055);
+  --border-hover: rgba(232,88,10,0.4);
+  --text-primary: #ede9e1;
+  --text-secondary: rgba(237,233,225,0.42);
+  --text-tertiary: rgba(237,233,225,0.22);
+  --orange: #e8580a;
+  --orange-bright: #ff6b1a;
+  --orange-dim: rgba(232,88,10,0.12);
+  --orange-glow: rgba(232,88,10,0.08);
+  --white: #ffffff;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-soft: 0 18px 48px rgba(0,0,0,0.28);
+  --shadow-strong: 0 28px 90px rgba(0,0,0,0.42);
+  --radius-card: 26px;
+  --radius-pill: 999px;
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top right, rgba(232,88,10,0.08), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(255,255,255,0.03), transparent 24%),
+    linear-gradient(180deg, #090a0c 0%, #070708 100%);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+img { display: block; max-width: 100%; }
+::selection { background: var(--orange); color: #fff; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+nav {
+  position: fixed;
+  top: 16px; left: 18px; right: 18px;
+  z-index: 1000;
+  background: rgba(8,8,9,0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.04);
+  height: 70px;
+  padding: 0 1.2rem 0 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  isolation: isolate;
+}
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 48%);
+  pointer-events: none;
+  opacity: 0.72;
+}
+nav > * {
+  position: relative;
+  z-index: 1;
+}
+nav.scrolled {
+  background: rgba(8,8,9,0.9);
+  border-color: rgba(232,88,10,0.24);
+  box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.nav-logo-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.72rem;
+  color: var(--orange);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.nav-logo-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.nav-logo-sub {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  position: relative;
+  padding: 0.72rem 0;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 5px; left: 0;
+  width: 0; height: 1px;
+  background: var(--orange);
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover { color: var(--text-primary); opacity: 1; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-installer-item {
+  position: relative;
+}
+.nav-installer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav-installer-popover {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  width: 290px;
+  max-width: 42vw;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid rgba(232,88,10,0.28);
+  border-radius: 16px;
+  background: rgba(15,16,18,0.94);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+.nav-installer-item:hover .nav-installer-popover,
+.nav-installer-item:focus-within .nav-installer-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.nav-installer-title {
+  display: block;
+  margin-bottom: 0.28rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.nav-installer-desc {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-transform: none;
+}
+
+.nav-cta {
+  border: 1px solid rgba(232,88,10,0.6);
+  color: var(--orange) !important;
+  background: rgba(232,88,10,0.06);
+  border-radius: var(--radius-pill);
+  padding: 0.58rem 1.2rem !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  transition: all 0.25s var(--ease) !important;
+  display: inline-block;
+}
+.nav-cta:hover {
+  background: var(--orange) !important;
+  color: white !important;
+  box-shadow: 0 12px 28px rgba(232,88,10,0.26);
+}
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transition: all 0.3s var(--ease);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(232,88,10,0.12), transparent 32%),
+    rgba(8,8,9,0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  transition: color 0.2s, transform 0.2s;
+}
+.mobile-menu a:hover { color: var(--orange); transform: translateY(-2px); }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  min-height: calc(100svh - 18px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  padding-top: 102px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(232,88,10,0.06), transparent 24%),
+    linear-gradient(180deg, rgba(255,255,255,0.015) 0%, transparent 16%),
+    transparent;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 18px 18px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 34px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.25rem 0 7vh 6vw;
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.hero-corner-label {
+  position: absolute;
+  top: 1.5rem;
+  left: 6vw;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 0.95vw, 0.92rem);
+  letter-spacing: 0.09em;
+  text-transform: none;
+  line-height: 1.35;
+  max-width: min(88vw, 980px);
+  text-wrap: balance;
+  border-radius: 10px;
+  color: var(--white);
+  background: linear-gradient(90deg, var(--orange) 0%, rgba(232,88,10,0.88) 100%);
+  padding: 0.52rem 0.8rem 0.48rem;
+  box-shadow: 0 10px 24px rgba(232,88,10,0.18);
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5.4rem, 11.6vw, 12.6rem);
+  line-height: 0.79;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 2.25rem;
+  text-shadow: 0 10px 28px rgba(0,0,0,0.32);
+}
+.hero-heading .line-rule {
+  height: 2px;
+  width: min(82%, 620px);
+  background: linear-gradient(90deg, var(--orange) 0%, transparent 100%);
+  margin: 0.7rem 0;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+  max-width: 680px;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 1rem 1rem 0.95rem;
+  min-height: 96px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  color: var(--orange);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.hero-stat-sep { display: none; }
+
+.hero-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 2.2rem;
+  line-height: 1.85;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(232,88,10,0.42);
+}
+
+.hero-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.hero-badge {
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.03);
+  padding: 0.48rem 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: var(--orange);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+.scroll-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* =============================================
+   HERO IMAGE SLOT
+   =============================================
+   To replace: add background-image: url('images/hero.jpg');
+   Also add: background-size: cover; background-position: center;
+   Recommended: landscape, minimum 1920x1080px, WebP format
+   ============================================= */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  margin: 1.25rem 1.25rem 1.25rem 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 32px;
+  background: radial-gradient(circle at 70% 44%, rgba(232,88,10,0.16), rgba(15,16,18,0.95) 45%, var(--bg-2) 100%);
+  box-shadow: var(--shadow-strong);
+  isolation: isolate;
+  --install-shift-x: 0px;
+  --install-shift-y: 0px;
+}
+.hero-img-inner {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 65% 36%, rgba(232,88,10,0.09), transparent 46%),
+    linear-gradient(108deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 45%, transparent 65%);
+  z-index: 1;
+}
+.hero-install-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(0 0 0 10% round 32px);
+}
+.install-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    repeating-linear-gradient(to right, rgba(255,255,255,0.06) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,0.05) 0 1px, transparent 1px 58px);
+  opacity: 0.2;
+  transform: translate(var(--install-shift-x), var(--install-shift-y)) scale(1.08);
+  animation: installGridDrift 12s ease-in-out infinite alternate;
+}
+.install-scan {
+  position: absolute;
+  inset: -20% -32%;
+  background: linear-gradient(95deg, transparent 41%, rgba(255,255,255,0.16) 49%, rgba(232,88,10,0.3) 52%, transparent 61%);
+  transform: translateX(-58%) rotate(6deg);
+  opacity: 0.52;
+  mix-blend-mode: screen;
+  animation: installScanSweep 8.2s ease-in-out infinite;
+}
+.install-route {
+  position: absolute;
+  border: 1px solid rgba(232,88,10,0.24);
+  border-radius: 999px;
+}
+.install-route.route-a {
+  width: 76%;
+  height: 76%;
+  right: -16%;
+  top: 4%;
+  animation: installRouteSpin 16s linear infinite;
+}
+.install-route.route-b {
+  width: 58%;
+  height: 58%;
+  right: 10%;
+  top: 21%;
+  border-style: dashed;
+  border-color: rgba(255,255,255,0.2);
+  animation: installRouteSpinReverse 13s linear infinite;
+}
+.install-route.route-c {
+  width: 42%;
+  height: 42%;
+  right: 26%;
+  top: 34%;
+  border-color: rgba(232,88,10,0.36);
+  animation: installRoutePulse 4.2s ease-in-out infinite;
+}
+.install-node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(232,88,10,0.46);
+  animation: installNodePulse 3s ease-in-out infinite;
+}
+.install-node.node-a {
+  right: 28%;
+  top: 40%;
+}
+.install-node.node-b {
+  right: 18%;
+  top: 26%;
+  width: 9px;
+  height: 9px;
+  animation-delay: 0.8s;
+}
+.install-node.node-c {
+  right: 36%;
+  bottom: 21%;
+  width: 10px;
+  height: 10px;
+  animation-delay: 1.4s;
+}
+.install-node.node-d {
+  right: 8%;
+  bottom: 28%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2s;
+}
+.install-status-stack {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2.4rem;
+  display: grid;
+  gap: 0.42rem;
+}
+.install-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(8,8,9,0.7);
+  padding: 0.3rem 0.52rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  animation: installChipBlink 3.6s ease-in-out infinite;
+}
+.install-status-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.install-status-chip:nth-child(2) {
+  animation-delay: 0.45s;
+}
+.install-status-chip:nth-child(3) {
+  animation-delay: 0.9s;
+}
+.hero-img-overlay-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 40%);
+  z-index: 4;
+  pointer-events: none;
+}
+.hero-img-overlay-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 35%);
+  z-index: 4;
+  pointer-events: none;
+}
+.hero-img-watermark {
+  position: absolute;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 5;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  line-height: 1.6;
+  text-align: right;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  background: rgba(8,8,9,0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@keyframes installGridDrift {
+  0% { transform: translate(-6px, -7px) scale(1.07); }
+  100% { transform: translate(8px, 7px) scale(1.1); }
+}
+@keyframes installScanSweep {
+  0% { transform: translateX(-58%) rotate(6deg); opacity: 0; }
+  14% { opacity: 0.5; }
+  66% { opacity: 0.44; }
+  100% { transform: translateX(58%) rotate(6deg); opacity: 0; }
+}
+@keyframes installRouteSpin {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.03); }
+}
+@keyframes installRouteSpinReverse {
+  from { transform: rotate(360deg) scale(1); }
+  to { transform: rotate(0deg) scale(1.02); }
+}
+@keyframes installRoutePulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.03); }
+}
+@keyframes installNodePulse {
+  0% { box-shadow: 0 0 0 0 rgba(232,88,10,0.45); transform: scale(1); opacity: 0.88; }
+  70% { box-shadow: 0 0 0 16px rgba(232,88,10,0); transform: scale(1.12); opacity: 1; }
+  100% { box-shadow: 0 0 0 0 rgba(232,88,10,0); transform: scale(1); opacity: 0.9; }
+}
+@keyframes installChipBlink {
+  0%, 100% {
+    color: var(--text-secondary);
+    border-color: rgba(255,255,255,0.18);
+    background: rgba(8,8,9,0.7);
+  }
+  50% {
+    color: var(--text-primary);
+    border-color: rgba(232,88,10,0.48);
+    background: rgba(232,88,10,0.14);
+  }
+}
+
+/* ============================================
+   TICKER
+   ============================================ */
+.ticker {
+  width: 100%;
+  height: 50px;
+  background: var(--orange);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: tickerScroll 35s linear infinite;
+  will-change: transform;
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-item {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: white;
+  white-space: nowrap;
+  padding: 0 1.8rem;
+}
+.ticker-diamond {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   STATS BAR
+   ============================================ */
+.stats-bar {
+  background: transparent;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0 6vw 6rem;
+  margin-top: -1.6rem;
+  position: relative;
+  z-index: 5;
+}
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  min-height: 160px;
+  padding: 1.6rem 1.45rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(10,11,13,0.94) 100%);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+.stat-cell::before {
+  content: '';
+  position: absolute;
+  left: 1.45rem;
+  top: 1.35rem;
+  width: 36px;
+  height: 2px;
+  background: var(--orange);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 4vw, 4.2rem);
+  color: var(--orange);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3.8rem;
+  gap: 2rem;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.2rem, 6vw, 6.6rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.section-note {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 360px;
+  text-align: left;
+  line-height: 1.75;
+  flex-shrink: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.025);
+}
+
+/* ============================================
+   PROGRAMMES
+   ============================================ */
+#programmes {
+  background: linear-gradient(180deg, transparent 0%, #090a0c 16%, var(--bg) 100%);
+  padding: 7.5rem 6vw 8rem;
+}
+
+.programme-history-showcase {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(10,11,13,0.96) 100%);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 5rem;
+  overflow: hidden;
+}
+.programme-history-head {
+  padding: 2.2rem 2.2rem 1.6rem;
+}
+.programme-history-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.programme-history-accent {
+  width: 92px;
+  height: 3px;
+  background: var(--orange);
+  margin-top: 1rem;
+}
+.programme-history-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.programme-history-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+.programme-history-table th,
+.programme-history-table td {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-align: left;
+  padding: 1.05rem 1.35rem;
+}
+.programme-history-table thead th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: rgba(8,8,9,0.8);
+}
+.programme-history-table tbody tr:nth-child(odd) {
+  background: rgba(14,15,17,0.84);
+}
+.programme-history-table tbody tr:nth-child(even) {
+  background: rgba(18,20,22,0.96);
+}
+.programme-history-table tbody tr:hover {
+  background: rgba(232,88,10,0.06);
+}
+.programme-history-table td {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.programme-history-table td:first-child {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.programme-history-table td:nth-child(3),
+.programme-history-table td:nth-child(4),
+.programme-history-table td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.programme-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+  margin-top: 1.35rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(8,8,9,0.96) 100%);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.programme-block.visible { opacity: 1; transform: translateY(0); }
+.programme-block:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232,88,10,0.24);
+  box-shadow: var(--shadow-strong);
+}
+
+.programme-block.img-left .prog-img { order: 1; }
+.programme-block.img-left .prog-text { order: 2; }
+.programme-block.img-right .prog-img { order: 2; }
+.programme-block.img-right .prog-text { order: 1; }
+
+/* =============================================
+   PROGRAMME IMAGE SLOTS
+   Each has a specific CSS comment for replacement
+   ============================================= */
+.prog-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  min-height: 100%;
+}
+.prog-img-inner {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+}
+.programme-block:hover .prog-img-inner { transform: scale(1.045); }
+.prog-img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(8,8,9,0.92) 0%, rgba(8,8,9,0.18) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.prog-img-client {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.82);
+  padding: 0.38rem 0.58rem;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: var(--radius-pill);
+  background: rgba(8,8,9,0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.prog-img-placeholder-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(232,88,10,0.35);
+  text-align: center;
+  pointer-events: none;
+}
+
+.prog-img-flip {
+  perspective: 1200px;
+}
+.prog-img-flip .prog-flip-stage {
+  transform-style: preserve-3d;
+}
+.prog-img-flip .prog-flip-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+  opacity: 0;
+  transform: rotateY(88deg) scale(1.02);
+  transform-origin: right center;
+  transition: transform 0.75s var(--ease), opacity 0.75s var(--ease), filter 0.75s var(--ease);
+  filter: saturate(0.92);
+  will-change: transform, opacity;
+}
+.prog-img-flip .prog-flip-photo.is-active {
+  opacity: 1;
+  transform: rotateY(0deg) scale(1);
+  transform-origin: center center;
+  z-index: 2;
+  filter: saturate(1);
+}
+.prog-img-flip .prog-flip-photo.is-out {
+  opacity: 0;
+  transform: rotateY(-88deg) scale(1.02);
+  transform-origin: left center;
+  z-index: 1;
+}
+
+.prog-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.35rem 4vw;
+  background: linear-gradient(180deg, rgba(15,16,18,0.9) 0%, rgba(8,8,9,0.98) 100%);
+  transition: background 0.4s;
+}
+.programme-block:hover .prog-text {
+  background: linear-gradient(135deg, rgba(15,16,18,0.96) 0%, rgba(232,88,10,0.08) 100%);
+}
+
+.prog-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1rem;
+}
+.prog-client {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 3.4vw, 3.85rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+.prog-rule {
+  width: 68px;
+  height: 2px;
+  background: var(--orange);
+  border: none;
+  margin-bottom: 1.5rem;
+}
+.prog-stats {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.4rem;
+}
+.prog-date {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  margin-bottom: 1.8rem;
+}
+.prog-desc {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+.prog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.prog-tag {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.025);
+  padding: 0.34rem 0.82rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.programme-block:hover .prog-tag {
+  border-color: var(--border-hover);
+  color: var(--text-secondary);
+  background: rgba(232,88,10,0.06);
+}
+
+/* ============================================
+   CREDENTIALS
+   ============================================ */
+#credentials {
+  background: linear-gradient(180deg, #0d0f11 0%, var(--bg-2) 100%);
+  padding: 8rem 6vw;
+}
+
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: transparent;
+  margin-top: 1rem;
+}
+.cred-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(15,16,18,0.96) 100%);
+  padding: 2.4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  transition: background 0.3s, transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.cred-card:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(20,22,24,0.98) 100%);
+  transform: translateY(-4px);
+  border-color: rgba(232,88,10,0.22);
+  box-shadow: var(--shadow-strong);
+}
+.cred-card::before {
+  content: '';
+  position: absolute;
+  left: 2rem; top: 0;
+  width: 42px;
+  height: 2px;
+  background: var(--orange);
+}
+.cred-icon {
+  width: 50px;
+  height: 50px;
+  padding: 0.7rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  stroke: var(--orange);
+  stroke-width: 1.5;
+  fill: none;
+  margin-bottom: 1.2rem;
+}
+.cred-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.cred-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.cred-retora-card {
+  background: linear-gradient(135deg, var(--bg-3) 0%, var(--orange-dim) 100%);
+  border: 1px solid rgba(232,88,10,0.18);
+  opacity: 0.82;
+  transform: translateY(10px);
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.cred-retora-card::before {
+  width: 54px;
+  height: 2px;
+}
+.cred-retora-card.retora-visible {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--border-hover);
+}
+.cred-retora-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0.35rem;
+  margin-bottom: 1rem;
+  max-width: 190px;
+  isolation: isolate;
+}
+.cred-retora-logo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -0.45rem -0.7rem;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.cred-retora-logo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.35)) drop-shadow(0 0 14px rgba(232,88,10,0.22));
+}
+.cred-retora-card .cred-body {
+  color: var(--text-primary);
+}
+.cred-retora-link {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+#contact {
+  background: linear-gradient(180deg, var(--bg) 0%, #090a0c 100%);
+  padding: 8rem 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: start;
+}
+
+.contact-label { display: block; }
+.contact-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.contact-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--orange);
+  border: none;
+  margin: 1.8rem 0;
+}
+.contact-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 400px;
+  margin-bottom: 2.5rem;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.contact-line {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.025);
+}
+.contact-type {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  width: 80px;
+  flex-shrink: 0;
+}
+.contact-val {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(15,16,18,0.96) 100%);
+  box-shadow: var(--shadow-soft);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  min-height: 48px;
+  padding: 0.95rem 1rem;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-group select option { background: #1a1b1e; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--orange);
+  background: rgba(232,88,10,0.06);
+  box-shadow: 0 0 0 4px rgba(232,88,10,0.08);
+}
+.form-group textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(90deg, var(--orange) 0%, var(--orange-bright) 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  min-height: 52px;
+  padding: 0.95rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  margin-top: 0.5rem;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(232,88,10,0.26);
+}
+.submit-btn:active { transform: scale(0.99); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: linear-gradient(180deg, #090a0c 0%, var(--bg) 100%);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 2.4rem 6vw 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-left {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.footer-dot { color: var(--orange); }
+.footer-right {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.prog-img[data-lightbox-ready="true"] {
+  cursor: zoom-in;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+.prog-img[data-lightbox-ready="true"]:hover {
+  transform: scale(1.018);
+  box-shadow: 0 16px 38px rgba(0,0,0,0.38);
+}
+.prog-img[data-lightbox-ready="true"]:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.programme-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,8,9,0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.programme-lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.programme-lightbox-inner {
+  position: relative;
+  width: min(92vw, 1220px);
+  height: min(88vh, 790px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.programme-lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 70px rgba(0,0,0,0.45);
+}
+.programme-lightbox-close,
+.programme-lightbox-nav {
+  position: absolute;
+  border: 1px solid var(--border);
+  background: rgba(15,16,18,0.85);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+}
+.programme-lightbox-close {
+  top: -3.1rem;
+  right: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.programme-lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.65rem;
+  height: 3.2rem;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.programme-lightbox-nav.prev { left: -3.4rem; }
+.programme-lightbox-nav.next { right: -3.4rem; }
+.programme-lightbox-nav[disabled] {
+  opacity: 0.38;
+  cursor: default;
+}
+.programme-lightbox-count {
+  position: absolute;
+  bottom: -2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  nav {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    height: 64px;
+    padding: 0 0.95rem 0 1rem;
+    border-radius: 16px;
+  }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+  .nav-logo-name { font-size: 1.45rem; }
+  .nav-logo-sub { font-size: 0.62rem; letter-spacing: 0.12em; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 92px; }
+  .hero::before { inset: 0 12px 12px; border-radius: 24px; }
+  .hero-left { padding: 5.8rem 5vw 4.5rem; justify-content: flex-start; padding-top: 4.8rem; max-width: 100%; }
+  .hero-heading { font-size: clamp(4.2rem, 17vw, 7rem); line-height: 0.82; }
+  .hero-corner-label {
+    left: 5vw;
+    top: 1rem;
+    max-width: calc(100% - 10vw);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+  .hero-stats { grid-template-columns: 1fr; max-width: 100%; }
+  .hero-body { max-width: 100%; }
+  .hero-right { height: 64vw; order: -1; min-height: 300px; margin: 0.9rem 12px 0; border-radius: 24px; }
+  .hero-install-layer { clip-path: inset(0 round 24px); }
+  .install-route.route-a { width: 92%; height: 92%; right: -28%; top: -4%; }
+  .install-route.route-b { display: none; }
+  .install-route.route-c { right: 16%; top: 42%; }
+  .install-status-stack { right: 1rem; bottom: 1rem; }
+  .install-status-chip { font-size: 0.56rem; padding: 0.24rem 0.44rem; }
+  .hero-img-watermark { right: 1rem; bottom: 1rem; font-size: 0.58rem; padding: 0.55rem 0.7rem; }
+  .hero-img-overlay-left { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%); }
+
+  .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 0 5vw 5rem; gap: 0.85rem; margin-top: 0; }
+  .stat-cell { min-height: 132px; padding: 1.25rem 1rem; }
+  .stat-cell::before { left: 1rem; top: 1rem; width: 30px; }
+
+  #programmes { padding: 5rem 5vw; }
+  .programme-history-showcase { margin-bottom: 3.5rem; }
+  .programme-history-head { padding: 1.4rem 1rem 1.1rem; }
+  .programme-history-title { font-size: clamp(2rem, 9vw, 3rem); }
+  .programme-history-table { min-width: 760px; }
+  .programme-block,
+  .programme-block.img-left,
+  .programme-block.img-right { grid-template-columns: 1fr; }
+  .programme-block { margin-top: 0.95rem; border-radius: 22px; }
+  .programme-block.img-left .prog-img,
+  .programme-block.img-right .prog-img { order: 1; min-height: 280px; }
+  .programme-block.img-left .prog-text,
+  .programme-block.img-right .prog-text { order: 2; }
+  .prog-text { padding: 2.3rem 5vw; }
+  .prog-img-flip {
+    perspective: none;
+  }
+  .prog-img-flip .prog-flip-photo {
+    transition: none;
+    transform: none;
+    transform-origin: center;
+  }
+
+  .section-header { flex-direction: column; align-items: flex-start; margin-bottom: 3rem; }
+  .section-note { text-align: left; max-width: 100%; }
+
+  #credentials { padding: 5rem 5vw; }
+  .cred-grid { grid-template-columns: 1fr; }
+  .cred-card { padding: 1.8rem 1.5rem; border-radius: 20px; }
+
+  #contact { grid-template-columns: 1fr; padding: 5rem 5vw; gap: 3rem; }
+  .contact-form { padding: 1.5rem; border-radius: 22px; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea { font-size: 16px; }
+
+  footer { padding: 2rem 5vw 2.5rem; }
+  .footer-left { flex-wrap: wrap; }
+
+  .programme-lightbox-inner {
+    width: 94vw;
+    height: 82vh;
+  }
+  .programme-lightbox-close {
+    top: -2.6rem;
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .programme-lightbox-nav {
+    width: 2.2rem;
+    height: 2.8rem;
+    font-size: 1.25rem;
+  }
+  .programme-lightbox-nav.prev { left: 0.35rem; }
+  .programme-lightbox-nav.next { right: 0.35rem; }
+  .programme-lightbox-count {
+    bottom: -1.8rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-grid,
+  .install-scan,
+  .install-route,
+  .install-node,
+  .install-status-chip {
+    animation: none !important;
+  }
+  .hero-right {
+    --install-shift-x: 0px;
+    --install-shift-y: 0px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-name">IABI</span>
+    <span class="nav-logo-sep"></span>
+    <span class="nav-logo-sub">National Deployment</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programmes">Programmes</a></li>
+    <li class="nav-installer-item">
+      <a href="https://www.retora.app" class="nav-installer-link" target="_blank" rel="noopener noreferrer" aria-label="Open Installer App">Installer App</a>
+      <div class="nav-installer-popover" role="note" aria-label="Installer app details">
+        <span class="nav-installer-title">Retora</span>
+        <span class="nav-installer-desc">Live installer app for photo evidence, store progress, and completion reporting.</span>
+      </div>
+    </li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#programmes" class="mobile-link">Programmes</a>
+  <a href="https://www.retora.app" class="mobile-link" target="_blank" rel="noopener noreferrer">Installer App</a>
+  <a href="#credentials" class="mobile-link">Credentials</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-corner-label">Deployed across · Sainsbury's · Boots · Allwyn · Currys · Asda · Lidl · B&amp;Q · Superdrug</span>
+
+    <h1 class="hero-heading">
+      900+ STORE
+      <div class="line-rule"></div>
+      VISITS
+    </h1>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">900+</span>
+        <span class="hero-stat-label">Store Visits</span>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">16+</span>
+        <span class="hero-stat-label">National Programmes</span>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">22mo</span>
+        <span class="hero-stat-label">Continuous Deployment</span>
+      </div>
+    </div>
+
+    <p class="hero-body">We are the sub-contractor behind the programme — the boots on the ground who install it, commission it, document it, and leave it store-ready. 900+ store visits. 9 national retailers. Every single one signed off on time.</p>
+
+    <div class="hero-badges">
+      <span class="hero-badge"><span class="hero-badge-dot"></span>Zero Punch-Backs</span>
+      <span class="hero-badge"><span class="hero-badge-dot"></span>Same-Day Sign-Off</span>
+      <span class="hero-badge"><span class="hero-badge-dot"></span>No Return Visits</span>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </div>
+
+  <!-- =============================================
+       HERO IMAGE SLOT
+       Installation-themed animation panel.
+       No photo image set here by design.
+       ============================================= -->
+  <div class="hero-right">
+    <div class="hero-img-inner" id="heroImg"></div>
+    <div class="hero-install-layer" aria-hidden="true">
+      <span class="install-grid"></span>
+      <span class="install-scan"></span>
+      <span class="install-route route-a"></span>
+      <span class="install-route route-b"></span>
+      <span class="install-route route-c"></span>
+      <span class="install-node node-a"></span>
+      <span class="install-node node-b"></span>
+      <span class="install-node node-c"></span>
+      <span class="install-node node-d"></span>
+      <span class="install-status-stack">
+        <span class="install-status-chip">Install</span>
+        <span class="install-status-chip">Commission</span>
+        <span class="install-status-chip">Report</span>
+      </span>
+    </div>
+    <div class="hero-img-overlay-left"></div>
+    <div class="hero-img-overlay-bottom"></div>
+    <div class="hero-img-watermark">National Retail<br>Deployment Specialist</div>
+  </div>
+</section>
+
+<!-- ============================================
+     TICKER
+     ============================================ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">EPOS Installation</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">National Lottery</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Fixture Merchandising</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Planogram Delivery</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Gondola End Refits</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Stand Builds</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Seasonal Rollouts</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Break-Fix Response</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">900+ Stores</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">UK Nationwide</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Allwyn Approved</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Fully Documented</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">EPOS Installation</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">National Lottery</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Fixture Merchandising</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Planogram Delivery</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Gondola End Refits</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Stand Builds</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Seasonal Rollouts</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Break-Fix Response</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">900+ Stores</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">UK Nationwide</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Allwyn Approved</span><span class="ticker-diamond">◆</span>
+    <span class="ticker-item">Fully Documented</span><span class="ticker-diamond">◆</span>
+  </div>
+</div>
+
+<!-- ============================================
+     STATS BAR
+     ============================================ -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <span class="stat-num" data-target="900" data-suffix="+">0</span>
+    <span class="stat-label">Store visits. Zero punch-backs.</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="16" data-suffix="+">0</span>
+    <span class="stat-label">Programmes. All delivered on time.</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="22" data-suffix="">0</span>
+    <span class="stat-label">Months continuous deployment. No gaps.</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num" data-target="800" data-suffix="k+">0</span>
+    <span class="stat-label">Square feet covered. Every one signed off.</span>
+  </div>
+</div>
+
+<!-- ============================================
+     PROGRAMMES
+     ============================================ -->
+<section id="programmes">
+  <div class="section-header">
+    <div class="section-header-left">
+      <span class="section-label">Programmes We Have Delivered On The Ground</span>
+      <h2 class="section-title">Programme History</h2>
+    </div>
+    <p class="section-note">Every programme below had a deadline that could not move. A store count that could not shrink. A client who needed it done right, first time. Here is the evidence.</p>
+  </div>
+
+  <div class="programme-history-showcase" aria-label="Programme history summary">
+    <div class="programme-history-head">
+      <h3 class="programme-history-title">Programme History</h3>
+      <div class="programme-history-accent"></div>
+    </div>
+    <div class="programme-history-table-wrap">
+      <table class="programme-history-table">
+        <thead>
+          <tr>
+            <th>Retailer</th>
+            <th>Scope</th>
+            <th>Stores</th>
+            <th>Duration</th>
+            <th>Dates</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Allwyn / National Lottery</td>
+            <td>Terminal decommission &amp; new terminal commissioning across UK retail estate</td>
+            <td>UK Retail Estate</td>
+            <td>22 months continuous</td>
+            <td>March 2024 to January 2026</td>
+          </tr>
+          <tr>
+            <td>Boots</td>
+            <td>Cosmetics fixture merchandising</td>
+            <td>200 stores</td>
+            <td>2 weeks</td>
+            <td>September 2023</td>
+          </tr>
+          <tr>
+            <td>Sainsbury's</td>
+            <td>Alcohol section planogram &amp; gondola end refit</td>
+            <td>108 stores</td>
+            <td>8 weeks</td>
+            <td>February 2024 to April 2024</td>
+          </tr>
+          <tr>
+            <td>Asda</td>
+            <td>Christmas decoration installation</td>
+            <td>117 stores</td>
+            <td>1 week</td>
+            <td>November 2025</td>
+          </tr>
+          <tr>
+            <td>B&amp;Q</td>
+            <td>Bathroom section display stand fitting</td>
+            <td>70 stores</td>
+            <td>5 days</td>
+            <td>June 2024</td>
+          </tr>
+          <tr>
+            <td>Carpet Right</td>
+            <td>Display stand builds</td>
+            <td>98 stores</td>
+            <td>10 days</td>
+            <td>April 2024</td>
+          </tr>
+          <tr>
+            <td>Currys</td>
+            <td>Branded technology demo bay installation and merchandising</td>
+            <td>62 stores</td>
+            <td>1 week</td>
+            <td>February 2024</td>
+          </tr>
+          <tr>
+            <td>Superdrug</td>
+            <td>Cosmetics fixture merchandising refit</td>
+            <td>121 stores</td>
+            <td>1 month</td>
+            <td>January 2026 to February 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PROGRAMME 01 — Allwyn / National Lottery
+       IMAGE SLOT: Programme 01 - Allwyn / National Lottery
+       To replace: add background-image: url('images/project-1.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-left">
+    <div class="prog-img">
+      <div class="prog-img-inner" style="background-image: url('images/lottery-pos.jpeg'); background-size: cover; background-position: center;"></div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Allwyn / National Lottery</span>
+    </div>
+    <div class="prog-text">
+      <span class="prog-num">Programme 01</span>
+      <h3 class="prog-client">Allwyn /<br>National Lottery</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">UK-Wide Estate · 22 Months</p>
+      <p class="prog-date">March 2024 – January 2026</p>
+      <p class="prog-desc">For 22 unbroken months we decommissioned legacy Camelot terminals and commissioned new Allwyn Wave hardware across the entire UK retail estate. No gaps. No missed visits. No jobs sent back. Every terminal left network-configured, asset-logged, and signed off the same day it was installed. This is the programme that built everything else.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Terminal Installation</span>
+        <span class="prog-tag">Hardware Commissioning</span>
+        <span class="prog-tag">Network Config</span>
+        <span class="prog-tag">Asset Logging</span>
+        <span class="prog-tag">Digital Reports</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PROGRAMME 02 — Boots
+       IMAGE SLOT: Programme 02 - Boots
+       To replace: add background-image: url('images/project-2.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-right">
+    <div class="prog-text">
+      <span class="prog-num">Programme 02</span>
+      <h3 class="prog-client">Boots</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">200 Stores · 2 Weeks</p>
+      <p class="prog-date">September 2023</p>
+      <p class="prog-desc">200 stores. 14 days. Planogram-compliant on every single one. A programme of this speed with this many locations has almost no margin for error. We did not use any of it. Every fixture built, every section dressed, every handover signed — on the day, at the store, without exception.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Fixture Merchandising</span>
+        <span class="prog-tag">Planogram Compliance</span>
+        <span class="prog-tag">Health & Beauty</span>
+        <span class="prog-tag">Documentation</span>
+      </div>
+    </div>
+    <div class="prog-img prog-img-flip">
+      <div class="prog-img-inner prog-flip-stage">
+        <div class="prog-flip-photo is-active" style="background-image: url('images/boots-1.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/boots-2.jpg');"></div>
+      </div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Boots</span>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PROGRAMME 03 — Sainsbury's
+       IMAGE SLOT: Programme 03 - Sainsbury's
+       To replace: add background-image: url('images/project-3.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-left">
+    <div class="prog-img">
+      <div class="prog-img-inner" style="background-image: url('images/sainsburys-main.jpg'); background-size: cover; background-position: center;"></div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Sainsbury's</span>
+    </div>
+    <div class="prog-text">
+      <span class="prog-num">Programme 03</span>
+      <h3 class="prog-client">Sainsbury's</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">108 Stores · 8 Weeks</p>
+      <p class="prog-date">February 2024 – April 2024</p>
+      <p class="prog-desc">108 stores across 8 weeks — a rolling programme where every visit had to be completed to exact specification before the next wave was released. Gondola ends built, planograms applied and verified, handover documentation submitted same day on every location. Not one store required a return visit. Not one submission arrived late.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Gondola End Refit</span>
+        <span class="prog-tag">Planogram</span>
+        <span class="prog-tag">Rolling Programme</span>
+        <span class="prog-tag">Grocery Retail</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PROGRAMME 04 — Asda
+       IMAGE SLOT: Programme 04 - Asda
+       To replace: add background-image: url('images/project-5.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-left">
+    <div class="prog-img prog-img-flip">
+      <div class="prog-img-inner prog-flip-stage">
+        <div class="prog-flip-photo is-active" style="background-image: url('images/asda-1.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/asda-2.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/asda-3.jpg');"></div>
+      </div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Asda</span>
+    </div>
+    <div class="prog-text">
+      <span class="prog-num">Programme 04</span>
+      <h3 class="prog-client">Asda</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">117 Stores · 1 Week</p>
+      <p class="prog-date">November 2025</p>
+      <p class="prog-desc">117 stores. One week. Christmas goes on the shelves whether you are ready or not. We were ready. Every Asda location signed off before the deadline with full photographic evidence, no extensions requested, and no locations missed. Seasonal programmes punish operatives who are slow or unprepared. We have never been either.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Seasonal Installation</span>
+        <span class="prog-tag">Christmas</span>
+        <span class="prog-tag">Tight Deadline</span>
+        <span class="prog-tag">Big 4 Grocery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PROGRAMME 05 — B&Q
+       IMAGE SLOT: Programme 05 - B&Q
+       To replace: add background-image: url('images/project-6.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-right">
+    <div class="prog-text">
+      <span class="prog-num">Programme 05</span>
+      <h3 class="prog-client">B&Q</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">70 Stores · 5 Days</p>
+      <p class="prog-date">June 2024</p>
+      <p class="prog-desc">70 stores in 5 working days leaves no room to be slow, lost, or underprepared. Every bathroom section display stand built, dressed, and handed over with full site documentation. Store-ready on every single visit. No punch-backs. No revisits. No calls from the store manager the following morning.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Display Stand Fitting</span>
+        <span class="prog-tag">Bathroom Section</span>
+        <span class="prog-tag">DIY Retail</span>
+        <span class="prog-tag">Nationwide</span>
+      </div>
+    </div>
+    <div class="prog-img prog-img-flip">
+      <div class="prog-img-inner prog-flip-stage">
+        <div class="prog-flip-photo is-active" style="background-image: url('images/bq-1.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/bq-2.jpg');"></div>
+      </div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">B&Q</span>
+    </div>
+  </div>
+
+  <!-- =============================================
+      PROGRAMME 06 — Carpet Right
+      IMAGE SLOT: Programme 06 - Carpet Right
+       To replace: add background-image: url('images/project-7.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-left">
+    <div class="prog-img prog-img-flip">
+      <div class="prog-img-inner prog-flip-stage">
+        <div class="prog-flip-photo is-active" style="background-image: url('images/carpet-1.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/carpet-2.jpg');"></div>
+      </div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Carpet Right</span>
+    </div>
+    <div class="prog-text">
+      <span class="prog-num">Programme 06</span>
+      <h3 class="prog-client">Carpet Right</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">98 Stores · 10 Days</p>
+      <p class="prog-date">April 2024</p>
+      <p class="prog-desc">98 locations. 10 days. Full stand builds with site documentation and photographic sign-off at every store. Delivered on schedule without a single location requiring a revisit or a late paperwork submission. The client got what they were promised, when they were promised it.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Stand Builds</span>
+        <span class="prog-tag">Display Fixtures</span>
+        <span class="prog-tag">Flooring Retail</span>
+        <span class="prog-tag">Documentation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+      PROGRAMME 07 — Superdrug
+      IMAGE SLOT: Programme 07 - Superdrug
+       To replace: add background-image: url('images/project-8.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-right">
+    <div class="prog-text">
+      <span class="prog-num">Programme 07</span>
+      <h3 class="prog-client">Superdrug</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">121 Stores · 1 Month</p>
+      <p class="prog-date">January 2026 – February 2026</p>
+      <p class="prog-desc">121 stores across one month. Full cosmetics section refit, planogram compliance, fixture builds, and same-day handover sign-off on every location. Delivered exactly the same way we deliver everything — completely, on time, with no chasing, no gaps, and no surprises at programme close.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Fixture Merchandising</span>
+        <span class="prog-tag">Planogram Compliance</span>
+        <span class="prog-tag">Health & Beauty</span>
+        <span class="prog-tag">Documentation</span>
+      </div>
+    </div>
+    <div class="prog-img">
+      <div class="prog-img-inner" style="background-image: url('images/superdrug-1.jpg'); background-size: cover; background-position: center;"></div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Superdrug</span>
+    </div>
+  </div>
+
+  <!-- =============================================
+      PROGRAMME 08 — Currys
+      IMAGE SLOT: Programme 08 - Currys
+       To replace: add background-image: url('images/project-9.jpg');
+       Also add: background-size: cover; background-position: center;
+       Recommended: 1200x800px landscape, WebP format, max 300KB
+       Aspect ratio: 3:2
+       ============================================= -->
+  <div class="programme-block img-left">
+    <div class="prog-img prog-img-flip">
+      <div class="prog-img-inner prog-flip-stage">
+        <div class="prog-flip-photo is-active" style="background-image: url('images/currys-1.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/currys-2.jpg');"></div>
+        <div class="prog-flip-photo" style="background-image: url('images/currys-3.jpg');"></div>
+      </div>
+      <div class="prog-img-overlay"></div>
+      <span class="prog-img-client">Currys</span>
+    </div>
+    <div class="prog-text">
+      <span class="prog-num">Programme 08</span>
+      <h3 class="prog-client">Currys</h3>
+      <hr class="prog-rule">
+      <p class="prog-stats">62 Stores · 1 Week</p>
+      <p class="prog-date">February 2024</p>
+      <p class="prog-desc">62 Currys stores in one week. Manufacturer demo bays built and fully dressed for HP, Beats, Sony, LG and Samsung — interactive kiosks live, products placed, pricing tickets fitted, branded header boards installed. Every bay powered and sales-floor ready on handover. Not a single store left in a state the manager had to fix before opening.</p>
+      <div class="prog-tags">
+        <span class="prog-tag">Demo Bay Installation</span>
+        <span class="prog-tag">Tech Merchandising</span>
+        <span class="prog-tag">Branded Stands</span>
+        <span class="prog-tag">Interactive Kiosks</span>
+        <span class="prog-tag">Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CREDENTIALS
+     ============================================ -->
+<section id="credentials">
+  <div class="section-header">
+    <div class="section-header-left">
+      <span class="section-label">Why IABI Solutions</span>
+      <h2 class="section-title">Built on Trust</h2>
+    </div>
+    <p class="section-note">One unreliable operative can collapse an entire national programme. The credentials below are not badges. They are the reasons your programme manager does not get a call from the client at 6am asking why a store is not finished.</p>
+  </div>
+
+  <div class="cred-grid">
+    <div class="cred-card">
+      <svg class="cred-icon" viewBox="0 0 28 28"><path d="M14 3L4 7v7c0 5.5 4.2 10.7 10 12 5.8-1.3 10-6.5 10-12V7L14 3z"/></svg>
+      <h3 class="cred-title">CSCS Card Holder</h3>
+      <p class="cred-body">Full CSCS accreditation held. We get on site without delays, without paperwork issues, and without your operations team having to manage access problems on your behalf.</p>
+    </div>
+    <div class="cred-card">
+      <svg class="cred-icon" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="2"/><path d="M9 14l3 3 7-7"/></svg>
+      <h3 class="cred-title">Fully Insured</h3>
+      <p class="cred-body">Full public liability and professional indemnity insurance, maintained and current. If something goes wrong on site, your company is not exposed. Certificates sent within the hour — no chasing required.</p>
+    </div>
+    <div class="cred-card">
+      <svg class="cred-icon" viewBox="0 0 28 28"><rect x="5" y="8" width="18" height="14" rx="1.5"/><path d="M5 12h18M9 8V6a5 5 0 0110 0v2"/></svg>
+      <h3 class="cred-title">Allwyn Approved</h3>
+      <p class="cred-body">Approved installer on the National Lottery retail estate — the most compliance-heavy retail technology rollout in the UK. If Allwyn's vetting process passed us, yours will too.</p>
+    </div>
+    <div class="cred-card">
+      <svg class="cred-icon" viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="20" rx="1.5"/><path d="M9 10h10M9 14h10M9 18h6"/></svg>
+      <h3 class="cred-title">Full Documentation</h3>
+      <p class="cred-body">Every visit produces a timestamped digital report, photographic evidence, and a signed completion record via Retora — submitted live, the same day. Your programme manager sees it before we have left the car park. No chasing. No black holes. No surprises at programme close.</p>
+    </div>
+    <div class="cred-card cred-retora-card" id="retoraCard">
+      <div class="cred-retora-logo-wrap">
+        <img class="cred-retora-logo" src="images/ICON RETORA.png" alt="Retora reporting system logo">
+      </div>
+      <h3 class="cred-title">Retora Reporting System</h3>
+      <p class="cred-body">Retora is the reporting system we built specifically for this work. Every visit is logged in real time — timestamp, geo-location, photo evidence, and completion sign-off — shared with your programme team the moment the job is done. No other sub-contractor gives you this level of visibility. Most hand you a paper sheet three days later. <a class="cred-retora-link" href="https://www.Retora.app" target="_blank" rel="noopener noreferrer">www.Retora.app</a></p>
+    </div>
+    <div class="cred-card">
+      <svg class="cred-icon" viewBox="0 0 28 28"><rect x="3" y="10" width="22" height="12" rx="2"/><circle cx="8" cy="22" r="2.5"/><circle cx="20" cy="22" r="2.5"/><path d="M3 14h22M8 10V7a6 6 0 0112 0v3"/></svg>
+      <h3 class="cred-title">Nationwide Coverage</h3>
+      <p class="cred-body">Own vehicle, full UK driving licence, no regional restrictions. Central Scotland to South West England — if you have a store there, we can be there. We do not subcontract our sub-contracting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+     ============================================ -->
+<section id="contact">
+  <div class="contact-left">
+    <span class="section-label contact-label">Ready to Deploy</span>
+    <h2 class="contact-heading">Get An Honest Answer<br>Today</h2>
+    <hr class="contact-rule">
+    <p class="contact-body">Most programme managers contact us after being let down once. Do not wait for that. Tell us your store count, your regions, and your timescale — we will tell you honestly within hours whether we can deliver it. If we cannot, we will say so. No pitch. No pressure. No wasted time on either side.</p>
+    <div class="contact-details">
+      <div class="contact-line">
+        <span class="contact-type">Email</span>
+        <span class="contact-val">hello@iabisolutions.co.uk</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-type">Phone</span>
+        <span class="contact-val">07XXX XXX XXX</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-type">Based</span>
+        <span class="contact-val">Nottingham · Nationwide</span>
+      </div>
+    </div>
+  </div>
+
+  <form class="contact-form" id="contactForm" action="#" method="post" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="contactName">Your Name</label>
+        <input id="contactName" name="name" type="text" placeholder="John Smith" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="contactCompany">Company</label>
+        <input id="contactCompany" name="company" type="text" placeholder="Acme Field Services Ltd" autocomplete="organization">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="contactEmail">Email Address</label>
+      <input id="contactEmail" name="email" type="email" placeholder="john@acmefield.co.uk" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label for="contactWorkType">Type of Work</label>
+      <select id="contactWorkType" name="workType" required>
+        <option value="">— Select a service —</option>
+        <option>National Rollout Programme</option>
+        <option>EPOS Installation & Commissioning</option>
+        <option>Fixture & Merchandising</option>
+        <option>Gondola End & Planogram</option>
+        <option>Seasonal Installation</option>
+        <option>Break-Fix / Reactive Field Service</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="contactMessage">Programme Brief</label>
+      <textarea id="contactMessage" name="message" placeholder="Store count, regions, timescale, any compliance or access requirements. The more you tell us, the faster and more accurately we can respond." required></textarea>
+    </div>
+    <button type="submit" class="submit-btn" id="submitBtn">Get an Honest Answer →</button>
+  </form>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+  <div class="footer-left">
+    IABI Solutions
+    <span class="footer-dot">·</span>
+    Nottingham, UK
+    <span class="footer-dot">·</span>
+    Nationwide
+  </div>
+  <div class="footer-right">Currently available for Q2 and Q3 2026 programmes. National rollout capacity fills quickly — get your brief in early.<br>© 2026 IABI Solutions. All rights reserved.</div>
+</footer>
+
+<div class="programme-lightbox" id="programmeLightbox" aria-hidden="true">
+  <div class="programme-lightbox-inner" role="dialog" aria-modal="true" aria-label="Programme image viewer">
+    <button class="programme-lightbox-close" id="programmeLightboxClose" aria-label="Close image viewer">×</button>
+    <button class="programme-lightbox-nav prev" id="programmeLightboxPrev" aria-label="Previous image">‹</button>
+    <img class="programme-lightbox-image" id="programmeLightboxImage" alt="Programme full image">
+    <button class="programme-lightbox-nav next" id="programmeLightboxNext" aria-label="Next image">›</button>
+    <div class="programme-lightbox-count" id="programmeLightboxCount"></div>
+  </div>
+</div>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+// Nav scroll class
+const nav = document.getElementById('nav');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+const heroRight = document.querySelector('.hero-right');
+if (heroRight && !prefersReducedMotion) {
+  let currentX = 0;
+  let currentY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let motionFrame = null;
+
+  const animateInstallMotion = () => {
+    currentX += (targetX - currentX) * 0.1;
+    currentY += (targetY - currentY) * 0.1;
+
+    heroRight.style.setProperty('--install-shift-x', `${currentX.toFixed(2)}px`);
+    heroRight.style.setProperty('--install-shift-y', `${currentY.toFixed(2)}px`);
+
+    if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+      motionFrame = requestAnimationFrame(animateInstallMotion);
+    } else {
+      motionFrame = null;
+    }
+  };
+
+  const startInstallMotion = () => {
+    if (!motionFrame) {
+      motionFrame = requestAnimationFrame(animateInstallMotion);
+    }
+  };
+
+  heroRight.addEventListener('pointermove', (event) => {
+    const rect = heroRight.getBoundingClientRect();
+    const offsetX = ((event.clientX - rect.left) / rect.width - 0.5) * 18;
+    const offsetY = ((event.clientY - rect.top) / rect.height - 0.5) * 12;
+    targetX = offsetX;
+    targetY = offsetY;
+    startInstallMotion();
+  });
+
+  heroRight.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    startInstallMotion();
+  });
+}
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// CountUp animation - easeOutExpo
+function easeOutExpo(t) {
+  return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+}
+function countUp(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const value = Math.round(easeOutExpo(progress) * target);
+    el.textContent = value + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const statsBar = document.querySelector('.stats-bar');
+if (statsBar) {
+  if (prefersReducedMotion) {
+    statsBar.querySelectorAll('.stat-num').forEach(el => {
+      const value = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      el.textContent = value + suffix;
+    });
+  } else {
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.stat-num').forEach(countUp);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statsObserver.observe(statsBar);
+  }
+}
+
+// Programme block reveal
+const programmeBlocks = document.querySelectorAll('.programme-block');
+if (prefersReducedMotion) {
+  programmeBlocks.forEach(block => block.classList.add('visible'));
+} else {
+  const blockObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        blockObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  programmeBlocks.forEach(block => {
+    blockObserver.observe(block);
+  });
+}
+
+const retoraCard = document.getElementById('retoraCard');
+if (retoraCard) {
+  if (prefersReducedMotion) {
+    retoraCard.classList.add('retora-visible');
+  } else {
+    const retoraObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('retora-visible');
+          retoraObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.28 });
+    retoraObserver.observe(retoraCard);
+  }
+}
+
+const programmeFlipStages = document.querySelectorAll('.prog-img-flip .prog-flip-stage');
+programmeFlipStages.forEach((flipStage) => {
+  const flipPhotos = Array.from(flipStage.querySelectorAll('.prog-flip-photo'));
+  if (!flipPhotos.length) {
+    return;
+  }
+
+  let flipIndex = 0;
+  flipPhotos.forEach((photo, index) => {
+    photo.classList.toggle('is-active', index === 0);
+    photo.classList.remove('is-out');
+  });
+
+  if (!prefersReducedMotion && flipPhotos.length > 1) {
+    window.setInterval(() => {
+      const currentPhoto = flipPhotos[flipIndex];
+      const nextIndex = (flipIndex + 1) % flipPhotos.length;
+      const nextPhoto = flipPhotos[nextIndex];
+
+      currentPhoto.classList.remove('is-active');
+      currentPhoto.classList.add('is-out');
+      nextPhoto.classList.add('is-active');
+
+      window.setTimeout(() => {
+        currentPhoto.classList.remove('is-out');
+      }, 760);
+
+      flipIndex = nextIndex;
+    }, 3000);
+  }
+});
+
+const programmeLightbox = document.getElementById('programmeLightbox');
+const programmeLightboxImage = document.getElementById('programmeLightboxImage');
+const programmeLightboxClose = document.getElementById('programmeLightboxClose');
+const programmeLightboxPrev = document.getElementById('programmeLightboxPrev');
+const programmeLightboxNext = document.getElementById('programmeLightboxNext');
+const programmeLightboxCount = document.getElementById('programmeLightboxCount');
+
+let programmeLightboxUrls = [];
+let programmeLightboxIndex = 0;
+let lightboxPreviousOverflow = '';
+
+function extractBackgroundUrls(backgroundImageValue) {
+  if (!backgroundImageValue || backgroundImageValue === 'none') {
+    return [];
+  }
+  const matches = backgroundImageValue.match(/url\((['"]?)(.*?)\1\)/g) || [];
+  return matches.map((entry) => entry.replace(/url\((['"]?)(.*?)\1\)/, '$2'));
+}
+
+function getProgrammeImageUrls(programmeImageBlock) {
+  const urls = [];
+  const flipSlides = programmeImageBlock.querySelectorAll('.prog-flip-photo');
+
+  if (flipSlides.length) {
+    flipSlides.forEach((slide) => {
+      urls.push(...extractBackgroundUrls(window.getComputedStyle(slide).backgroundImage));
+    });
+  } else {
+    const inner = programmeImageBlock.querySelector('.prog-img-inner');
+    if (inner) {
+      urls.push(...extractBackgroundUrls(window.getComputedStyle(inner).backgroundImage));
+    }
+  }
+
+  return Array.from(new Set(urls.filter((url) => url && url !== 'none')));
+}
+
+function renderProgrammeLightbox() {
+  if (!programmeLightboxUrls.length) {
+    return;
+  }
+  programmeLightboxImage.src = programmeLightboxUrls[programmeLightboxIndex];
+  programmeLightboxCount.textContent = `${programmeLightboxIndex + 1} / ${programmeLightboxUrls.length}`;
+
+  const hasMultiple = programmeLightboxUrls.length > 1;
+  programmeLightboxPrev.disabled = !hasMultiple;
+  programmeLightboxNext.disabled = !hasMultiple;
+}
+
+function openProgrammeLightbox(urls, startIndex = 0) {
+  if (!urls || !urls.length) {
+    return;
+  }
+  programmeLightboxUrls = urls;
+  programmeLightboxIndex = Math.min(Math.max(startIndex, 0), urls.length - 1);
+  renderProgrammeLightbox();
+
+  lightboxPreviousOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  programmeLightbox.classList.add('open');
+  programmeLightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeProgrammeLightbox() {
+  programmeLightbox.classList.remove('open');
+  programmeLightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = lightboxPreviousOverflow;
+}
+
+function stepProgrammeLightbox(step) {
+  if (programmeLightboxUrls.length <= 1) {
+    return;
+  }
+  programmeLightboxIndex = (programmeLightboxIndex + step + programmeLightboxUrls.length) % programmeLightboxUrls.length;
+  renderProgrammeLightbox();
+}
+
+document.querySelectorAll('.programme-block .prog-img').forEach((programmeImageBlock) => {
+  const urls = getProgrammeImageUrls(programmeImageBlock);
+  if (!urls.length) {
+    return;
+  }
+
+  programmeImageBlock.dataset.lightboxReady = 'true';
+  programmeImageBlock.setAttribute('role', 'button');
+  programmeImageBlock.setAttribute('tabindex', '0');
+  programmeImageBlock.setAttribute('aria-label', 'View programme images');
+
+  const openFromBlock = () => {
+    let startIndex = 0;
+    const activeFlipSlide = programmeImageBlock.querySelector('.prog-flip-photo.is-active');
+    if (activeFlipSlide) {
+      const activeUrl = extractBackgroundUrls(window.getComputedStyle(activeFlipSlide).backgroundImage)[0];
+      const foundIndex = urls.indexOf(activeUrl);
+      if (foundIndex >= 0) {
+        startIndex = foundIndex;
+      }
+    }
+    openProgrammeLightbox(urls, startIndex);
+  };
+
+  programmeImageBlock.addEventListener('click', openFromBlock);
+  programmeImageBlock.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openFromBlock();
+    }
+  });
+});
+
+if (programmeLightboxClose) {
+  programmeLightboxClose.addEventListener('click', closeProgrammeLightbox);
+}
+if (programmeLightboxPrev) {
+  programmeLightboxPrev.addEventListener('click', () => stepProgrammeLightbox(-1));
+}
+if (programmeLightboxNext) {
+  programmeLightboxNext.addEventListener('click', () => stepProgrammeLightbox(1));
+}
+if (programmeLightbox) {
+  programmeLightbox.addEventListener('click', (event) => {
+    if (event.target === programmeLightbox) {
+      closeProgrammeLightbox();
+    }
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (!programmeLightbox || !programmeLightbox.classList.contains('open')) {
+    return;
+  }
+  if (event.key === 'Escape') {
+    closeProgrammeLightbox();
+  } else if (event.key === 'ArrowLeft') {
+    stepProgrammeLightbox(-1);
+  } else if (event.key === 'ArrowRight') {
+    stepProgrammeLightbox(1);
+  }
+});
+
+// Parallax on programme images
+if (!prefersReducedMotion) {
+  document.querySelectorAll('.prog-img').forEach(imgEl => {
+    if (imgEl.classList.contains('prog-img-flip')) {
+      return;
+    }
+    const inner = imgEl.querySelector('.prog-img-inner');
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+    let rafId = null;
+    function lerp(a, b, n) { return a + (b - a) * n; }
+    function animate() {
+      currentX = lerp(currentX, targetX, 0.08);
+      currentY = lerp(currentY, targetY, 0.08);
+      inner.style.transform = `translate(${currentX}px, ${currentY}px) scale(1.06)`;
+      rafId = requestAnimationFrame(animate);
+    }
+    imgEl.addEventListener('mouseenter', () => { animate(); });
+    imgEl.addEventListener('mouseleave', () => {
+      targetX = 0; targetY = 0;
+      setTimeout(() => { cancelAnimationFrame(rafId); inner.style.transform = ''; }, 600);
+    });
+    imgEl.addEventListener('mousemove', (e) => {
+      const rect = imgEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      targetX = (e.clientX - cx) / rect.width * 16;
+      targetY = (e.clientY - cy) / rect.height * 10;
+    });
+  });
+}
+
+// Form submit handler
+const contactForm = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+if (contactForm && submitBtn) {
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    submitBtn.style.background = 'rgba(255,255,255,0.08)';
+
+    setTimeout(() => {
+      submitBtn.textContent = 'Brief Sent ✓';
+      submitBtn.style.background = '#22c55e';
+      setTimeout(() => {
+        submitBtn.textContent = 'Get an Honest Answer →';
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+      }, 4000);
+    }, 1200);
+  });
+}
+
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
